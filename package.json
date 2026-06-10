@@ -1,0 +1,18 @@
+{
+  "name": "postgresql-demo",
+  "version": "1.0.0",
+  "description": "Full PostgreSQL demo project with functions, procedures, and triggers",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "db:init": "psql $DATABASE_URL -f sql/01_schema.sql -f sql/02_functions.sql -f sql/03_seed_data.sql",
+    "db:reset": "psql $DATABASE_URL -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' && npm run db:init"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.12.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
